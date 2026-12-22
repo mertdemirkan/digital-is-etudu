@@ -1,5 +1,5 @@
-// Dijital İş Etüdü V2.1 — only static app shell, never API responses or videos.
-const CACHE='etudu-shell-v21-20261221-plan-ui-capacity-3';
+// Dijital İş Etüdü V2.2 — only static app shell, never API responses or videos.
+const CACHE='etudu-shell-v22-20261222-4';
 const SHELL=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(SHELL,{cache:'reload'});if(!r.ok)throw Error('Uygulama kopyası indirilemedi');await c.put(SHELL,r);await self.skipWaiting()})())});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('etudu-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
